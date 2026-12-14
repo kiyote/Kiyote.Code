@@ -53,6 +53,6 @@ ID and version are available. The workflow publishes only `Kiyote.Code`.
 
 ## Clean up filemodes
 ```bash
-find . -type f -not -path '*/.git' -exec chmod 644 {} +
-find . -type d -not -path '*/.git*' -exec chmod 755 {} +
+find . -name .git -prune -o -type f ! -perm /111 ! -perm 0644 -exec chmod 644 {} +
+find . -name .git -prune -o -type d ! -perm 0755 -exec chmod 755 {} +
 ```
