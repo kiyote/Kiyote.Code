@@ -10,10 +10,4 @@
     <!-- The .NET 10 Source Link provider rejects SHA-256 Git revisions. -->
     <EnableSourceLink>false</EnableSourceLink>
   </PropertyGroup>
-
-  <ItemGroup Condition="$(MSBuildProjectName.StartsWith('Kiyote'))">
-    <AssemblyAttribute Include="System.CLSCompliantAttribute">
-      <_Parameter1>true</_Parameter1>
-    </AssemblyAttribute>
-  </ItemGroup>
 </Project>
