@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<ItemGroup>
+		<PackageReference Include="AWSSDK.SecretsManager" />
+		<ProjectReference Include="..\..\..\AWS\Kiyote.AWS\Kiyote.AWS.csproj" />
+		<PackageReference Include="Microsoft.Extensions.Options" />
+		<PackageReference Include="ConfigureAwait.Fody">
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+		<PackageReference Include="Fody">
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers</IncludeAssets>
+		</PackageReference>
+	</ItemGroup>
+</Project>

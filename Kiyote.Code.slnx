@@ -1,0 +1,146 @@
+<Solution>
+  <Folder Name="/pack/">
+    <Project Path="pack/Kiyote.Code.csproj" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="global.json" />
+    <File Path="LICENSE" />
+    <File Path="nuget.config" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Solution Items/.github/" />
+  <Folder Name="/Solution Items/.github/workflows/">
+    <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/release.yml" />
+  </Folder>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Kiyote/" />
+  <Folder Name="/src/Kiyote/AWS/">
+    <File Path="src/Kiyote/AWS/README.md" />
+    <Project Path="src/Kiyote/AWS/Kiyote.AWS/Kiyote.AWS.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Buffers/">
+    <File Path="src/Kiyote/Buffers/BENCHMARK.md" />
+    <File Path="src/Kiyote/Buffers/README.md" />
+    <Project Path="src/Kiyote/Buffers/Kiyote.Buffers/Kiyote.Buffers.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Buffers/Numerics/">
+    <Project Path="src/Kiyote/Buffers/Numerics/Kiyote.Buffers.Numerics/Kiyote.Buffers.Numerics.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Data/">
+    <File Path="BENCHMARK.md" />
+    <File Path="src/Kiyote/Data/README.md" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Data/DynamoDb/">
+    <Project Path="src/Kiyote/Data/DynamoDb/Kiyote.Data.DynamoDb/Kiyote.Data.DynamoDb.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Data/SqlServer/">
+    <Project Path="src/Kiyote/Data/SqlServer/Kiyote.Data.SqlServer/Kiyote.Data.SqlServer.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Files/">
+    <File Path="src/Kiyote/Files/README.md" />
+    <Project Path="src/Kiyote/Files/Kiyote.Files/Kiyote.Files.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Files/Disk/">
+    <Project Path="src/Kiyote/Files/Disk/Kiyote.Files.Disk/Kiyote.Files.Disk.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Files/Resource/">
+    <Project Path="src/Kiyote/Files/Resource/Kiyote.Files.Resource/Kiyote.Files.Resource.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Geometry/">
+    <File Path="src/Kiyote/Geometry/BENCHMARK.md" />
+    <File Path="src/Kiyote/Geometry/DEVELOPMENT.md" />
+    <File Path="src/Kiyote/Geometry/README.md" />
+    <Project Path="src/Kiyote/Geometry/Kiyote.Geometry/Kiyote.Geometry.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Imaging/">
+    <File Path="src/Kiyote/Imaging/BENCHMARK.md" />
+    <File Path="src/Kiyote/Imaging/DEVELOPMENT.md" />
+    <File Path="src/Kiyote/Imaging/README.md" />
+    <Project Path="src/Kiyote/Imaging/Kiyote.Imaging/Kiyote.Imaging.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Mathematics/">
+    <File Path="src/Kiyote/Mathematics/BENCHMARK.md" />
+    <File Path="src/Kiyote/Mathematics/README.md" />
+    <Project Path="src/Kiyote/Mathematics/Kiyote.Mathematics/Kiyote.Mathematics.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Simulations/">
+    <File Path="src/Kiyote/Simulations/BENCHMARK.md" />
+    <File Path="src/Kiyote/Simulations/DEVELOPMENT.md" />
+    <File Path="src/Kiyote/Simulations/EXPERIMENT.md" />
+    <File Path="src/Kiyote/Simulations/README.md" />
+    <Project Path="src/Kiyote/Simulations/Kiyote.Simulations/Kiyote.Simulations.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Simulations/LowFidelity/">
+    <Project Path="src/Kiyote/Simulations/LowFidelity/Kiyote.Simulations.LowFidelity/Kiyote.Simulations.LowFidelity.csproj" />
+  </Folder>
+  <Folder Name="/src/Kiyote/Simulations/Manager/">
+    <Project Path="src/Kiyote/Simulations/Manager/Kiyote.Simulations.Manager/Kiyote.Simulations.Manager.csproj" />
+  </Folder>
+  <Folder Name="/test/" />
+  <Folder Name="/test/Kiyote/" />
+  <Folder Name="/test/Kiyote/AWS/">
+    <Project Path="test/Kiyote/AWS/Kiyote.AWS.IntegrationTests/Kiyote.AWS.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/AWS/Kiyote.AWS.UnitTests/Kiyote.AWS.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Buffers/">
+    <Project Path="test/Kiyote/Buffers/Kiyote.Buffers.Benchmarks/Kiyote.Buffers.Benchmarks.csproj" />
+    <Project Path="test/Kiyote/Buffers/Kiyote.Buffers.UnitTests/Kiyote.Buffers.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Buffers/Numerics/">
+    <Project Path="test/Kiyote/Buffers/Numerics/Kiyote.Buffers.Numerics.IntegrationTests/Kiyote.Buffers.Numerics.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Data/" />
+  <Folder Name="/test/Kiyote/Data/SqlServer/">
+    <Project Path="test/Kiyote/Data/SqlServer/Kiyote.Data.SqlServer.Benchmarks/Kiyote.Data.SqlServer.Benchmarks.csproj" />
+    <Project Path="test/Kiyote/Data/SqlServer/Kiyote.Data.SqlServer.IntegrationTests/Kiyote.Data.SqlServer.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Data/SqlServer/Kiyote.Data.SqlServer.Profiler/Kiyote.Data.SqlServer.Profiler.csproj" />
+    <Project Path="test/Kiyote/Data/SqlServer/Kiyote.Data.SqlServer.UnitTests/Kiyote.Data.SqlServer.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Files/">
+    <Project Path="test/Kiyote/Files/Kiyote.Files.IntegrationTests/Kiyote.Files.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Files/Kiyote.Files.UnitTests/Kiyote.Files.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Files/Disk/">
+    <Project Path="test/Kiyote/Files/Disk/Kiyote.Files.Disk.IntegrationTests/Kiyote.Files.Disk.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Files/Disk/Kiyote.Files.Disk.UnitTests/Kiyote.Files.Disk.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Files/Resource/">
+    <Project Path="test/Kiyote/Files/Resource/Kiyote.Files.Resource.IntegrationTests/Kiyote.Files.Resource.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Files/Resource/Kiyote.Files.Resource.Manifest.IntegrationTests/Kiyote.Files.Resource.Manifest.IntegrationTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Geometry/">
+    <Project Path="test/Kiyote/Geometry/Kiyote.Geometry.Benchmarks/Kiyote.Geometry.Benchmarks.csproj" />
+    <Project Path="test/Kiyote/Geometry/Kiyote.Geometry.IntegrationTests/Kiyote.Geometry.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Geometry/Kiyote.Geometry.Profiler/Kiyote.Geometry.Profiler.csproj" />
+    <Project Path="test/Kiyote/Geometry/Kiyote.Geometry.UnitTests/Kiyote.Geometry.UnitTests.csproj" />
+    <Project Path="test/Kiyote/Geometry/Kiyote.Geometry.Visualizer/Kiyote.Geometry.Visualizer.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Imaging/">
+    <Project Path="test/Kiyote/Imaging/Kiyote.Imaging.Benchmarks/Kiyote.Imaging.Benchmarks.csproj" />
+    <Project Path="test/Kiyote/Imaging/Kiyote.Imaging.IntegrationTests/Kiyote.Imaging.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Imaging/Kiyote.Imaging.UnitTests/Kiyote.Imaging.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Mathematics/">
+    <Project Path="test/Kiyote/Mathematics/Kiyote.Mathematics.Benchmarks/Kiyote.Mathematics.Benchmarks.csproj" />
+    <Project Path="test/Kiyote/Mathematics/Kiyote.Mathematics.IntegrationTests/Kiyote.Mathematics.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Mathematics/Kiyote.Mathematics.UnitTests/Kiyote.Mathematics.UnitTests.csproj" />
+    <Project Path="test/Kiyote/Mathematics/Kiyote.Mathematics.Visualizer/Kiyote.Mathematics.Visualizer.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Simulations/">
+    <Project Path="test/Kiyote/Simulations/Kiyote.Simulations.Benchmarks/Kiyote.Simulations.Benchmarks.csproj" />
+    <Project Path="test/Kiyote/Simulations/Kiyote.Simulations.IntegrationTests/Kiyote.Simulations.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Simulations/Kiyote.Simulations.UnitTests/Kiyote.Simulations.UnitTests.csproj" />
+    <Project Path="test/Kiyote/Simulations/Kiyote.Simulations.Visualizer/Kiyote.Simulations.Visualizer.csproj" />
+  </Folder>
+  <Folder Name="/test/Kiyote/Simulations/LowFidelity/">
+    <Project Path="test/Kiyote/Simulations/LowFidelity/Kiyote.Simulations.LowFidelity.Benchmarks/Kiyote.Simulations.LowFidelity.Benchmarks.csproj" />
+    <Project Path="test/Kiyote/Simulations/LowFidelity/Kiyote.Simulations.LowFidelity.IntegrationTests/Kiyote.Simulations.LowFidelity.IntegrationTests.csproj" />
+    <Project Path="test/Kiyote/Simulations/LowFidelity/Kiyote.Simulations.LowFidelity.UnitTests/Kiyote.Simulations.LowFidelity.UnitTests.csproj" />
+    <Project Path="test/Kiyote/Simulations/LowFidelity/Kiyote.Simulations.LowFidelity.Visualizer/Kiyote.Simulations.LowFidelity.Visualizer.csproj" />
+  </Folder>
+</Solution>

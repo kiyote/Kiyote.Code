@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - run: dotnet build Kiyote.Code.slnx --configuration Release
+      - name: Run tests with SQL Server
+        shell: bash
+        run: |
+          export MSSQL_SA_PASSWORD="Sql!$(openssl rand -hex 16)"
+          echo "::add-mask::$MSSQL_SA_PASSWORD"
+          docker run --detach --rm --name kiyote-code-sql \
+            --env ACCEPT_EULA=Y --env MSSQL_SA_PASSWORD \
+            --publish 127.0.0.1:1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+          trap 'docker stop kiyote-code-sql' EXIT
+          for attempt in {1..30}; do
+            if docker exec kiyote-code-sql sh -c '/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C -b -Q "SELECT 1"' >/dev/null 2>&1; then
+              export KIYOTE__DATA__SQLSERVER__PASSWORD="$MSSQL_SA_PASSWORD"
+              dotnet test Kiyote.Code.slnx --configuration Release --no-build
+              exit
+            fi
+            sleep 2
+          done
+          echo "::error::SQL Server did not become ready"
+          exit 1
+        env:
+          KIYOTE__DATA__SQLSERVER__DATASOURCE: 127.0.0.1,1433
+          KIYOTE__DATA__SQLSERVER__USERID: sa
+          KIYOTE__DATA__SQLSERVER__CONNECTIONSTRINGPROVIDER: Builder
+      - run: dotnet pack Kiyote.Code.slnx --configuration Release --no-build --output artifacts/nuget
