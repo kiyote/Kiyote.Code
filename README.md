@@ -38,6 +38,11 @@ that can create and drop temporary databases. Set `KIYOTE__DATA__SQLSERVER__DATA
 Server, run the rest of the suite with `--filter
 "FullyQualifiedName!~Kiyote.Data.SqlServer.IntegrationTests"`.
 
+CI collects coverage from the full test suite, including the SQL Server tests.
+On successful pushes to `main`, it combines the coverage reports and publishes
+the line coverage badge to the `badges` branch at `.badges/main/coverage.svg`.
+Pull request and release runs do not update the badge.
+
 ## Release
 
 Run the **Release Kiyote.Code** workflow from `main` with the intended NuGet
