@@ -16,7 +16,9 @@ internal sealed class PngWriterTests {
 	[SetUp]
 	public void Setup() {
 		ServiceCollection services = new ServiceCollection();
-		_ = services.AddPngImaging();
+		_ = services
+			.AddRaggedBuffers()
+			.AddPngImaging();
 		_provider = services.BuildServiceProvider();
 		_bufferFactory = _provider.GetRequiredService<IBufferFactory>();
 		_writer = _provider.GetRequiredService<IImageWriter>();

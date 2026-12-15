@@ -9,6 +9,11 @@ This library was created to service the needs of large buffer operations in othe
 to reduce boilerplate code such that you only write the operation you wish to perform on the buffer and the
 library will handle the rest.
 
+Elementwise addition, subtraction, multiplication, and floating-point division use hardware SIMD on
+complete vectors of supported element types, regardless of whether the source and destination are flat or
+ragged. Remaining cells, unsupported SIMD types, and integer division use scalar arithmetic. These
+operations work on logical cells only and do not read or write row padding.
+
 ## Getting Started
 
 Register the factories and operators with the DI container:

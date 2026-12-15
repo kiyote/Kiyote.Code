@@ -5,269 +5,99 @@ namespace Kiyote.Buffers.Numerics;
 
 internal class NumericBufferOperator : INumericBufferOperator {
 
-	void INumericBufferOperator.Clear<T>(
-		INumericBuffer<T> source,
-		T value
-	) {
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer ) {
-			Vector<T> values = Vector.Create( value );
-			int opCount = numericBuffer.OpCount;
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vcontent = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-				for( int i = 0; i < opCount; i++ ) {
-					vcontent[ i ] = values;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					content[ col ] = value;
-				}
-			}
+	void INumericBufferOperator.Clear<T>( INumericBuffer<T> source, T value ) {
+		for( int row = 0; row < source.Rows; row++ ) {
+			source.GetRowSpan( row ).Fill( value );
 		}
 	}
 
-	void INumericBufferOperator.Add<T>(
-		INumericBuffer<T> source,
-		T amount
-	) {
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer ) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
+	void INumericBufferOperator.Add<T>( INumericBuffer<T> source, T amount ) =>
+		Apply<T, Addition<T>>( source, source, amount );
 
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vcontent = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vcontent[ i ] += amounts;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					content[ col ] += amount;
-				}
-			}
-		}
-	}
-
-	void INumericBufferOperator.Add<T>(
-		INumericBuffer<T> source,
-		INumericBuffer<T> destination,
-		T amount
-	) {
+	void INumericBufferOperator.Add<T>( INumericBuffer<T> source, INumericBuffer<T> destination, T amount ) {
 		ValidateShape( source, destination );
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer
-			&& destination is RaggedNumericBuffer<T> numericDestination
-		) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
-
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vsource = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-				Span<Vector<T>> vdestination = MemoryMarshal.Cast<T, Vector<T>>( numericDestination.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vdestination[ i ] = vsource[ i ] + amounts;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				Span<T> target = destination.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					target[ col ] = content[ col ] + amount;
-				}
-			}
-		}
+		Apply<T, Addition<T>>( source, destination, amount );
 	}
 
-	void INumericBufferOperator.Subtract<T>(
-		INumericBuffer<T> source,
-		T amount
-	) {
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer ) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
+	void INumericBufferOperator.Subtract<T>( INumericBuffer<T> source, T amount ) =>
+		Apply<T, Subtraction<T>>( source, source, amount );
 
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vcontent = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vcontent[ i ] -= amounts;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					content[ col ] -= amount;
-				}
-			}
-		}
-	}
-
-	void INumericBufferOperator.Subtract<T>(
-		INumericBuffer<T> source,
-		INumericBuffer<T> destination,
-		T amount
-	) {
+	void INumericBufferOperator.Subtract<T>( INumericBuffer<T> source, INumericBuffer<T> destination, T amount ) {
 		ValidateShape( source, destination );
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer
-			&& destination is RaggedNumericBuffer<T> numericDestination
-		) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
-
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vsource = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-				Span<Vector<T>> vdestination = MemoryMarshal.Cast<T, Vector<T>>( numericDestination.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vdestination[ i ] = vsource[ i ] - amounts;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				Span<T> target = destination.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					target[ col ] = content[ col ] - amount;
-				}
-			}
-		}
+		Apply<T, Subtraction<T>>( source, destination, amount );
 	}
 
-	void INumericBufferOperator.Multiply<T>(
-		INumericBuffer<T> source,
-		T amount
-	) {
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer ) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
+	void INumericBufferOperator.Multiply<T>( INumericBuffer<T> source, T amount ) =>
+		Apply<T, Multiplication<T>>( source, source, amount );
 
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vcontent = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vcontent[ i ] *= amounts;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					content[ col ] *= amount;
-				}
-			}
-		}
-	}
-
-	void INumericBufferOperator.Multiply<T>(
-		INumericBuffer<T> source,
-		INumericBuffer<T> destination,
-		T amount
-	) {
+	void INumericBufferOperator.Multiply<T>( INumericBuffer<T> source, INumericBuffer<T> destination, T amount ) {
 		ValidateShape( source, destination );
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer
-			&& destination is RaggedNumericBuffer<T> numericDestination
-		) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
-
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vsource = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-				Span<Vector<T>> vdestination = MemoryMarshal.Cast<T, Vector<T>>( numericDestination.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vdestination[ i ] = vsource[ i ] * amounts;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				Span<T> target = destination.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					target[ col ] = content[ col ] * amount;
-				}
-			}
-		}
+		Apply<T, Multiplication<T>>( source, destination, amount );
 	}
 
-	void INumericBufferOperator.Divide<T>(
-		INumericBuffer<T> source,
-		T amount
-	) {
-		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer ) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
+	void INumericBufferOperator.Divide<T>( INumericBuffer<T> source, T amount ) =>
+		Apply<T, Division<T>>( source, source, amount );
 
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vcontent = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vcontent[ i ] /= amounts;
-				}
-			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					content[ col ] /= amount;
-				}
-			}
-		}
-	}
-
-	void INumericBufferOperator.Divide<T>(
-		INumericBuffer<T> source,
-		INumericBuffer<T> destination,
-		T amount
-	) {
+	void INumericBufferOperator.Divide<T>( INumericBuffer<T> source, INumericBuffer<T> destination, T amount ) {
 		ValidateShape( source, destination );
+		Apply<T, Division<T>>( source, destination, amount );
+	}
+
+	private static void Apply<T, TOperation>( INumericBuffer<T> source, INumericBuffer<T> destination, T amount )
+		where T : struct, INumber<T>
+		where TOperation : struct, IElementwiseOperation<T> {
+		int columns = source.Columns;
 		int rows = source.Rows;
-		if( source is RaggedNumericBuffer<T> numericBuffer
-			&& destination is RaggedNumericBuffer<T> numericDestination
-		) {
-			Vector<T> amounts = Vector.Create( amount );
-			int opCount = numericBuffer.OpCount;
-
-			for( int row = 0; row < rows; row++ ) {
-				Span<Vector<T>> vsource = MemoryMarshal.Cast<T, Vector<T>>( numericBuffer.Content[ row ].AsSpan() );
-				Span<Vector<T>> vdestination = MemoryMarshal.Cast<T, Vector<T>>( numericDestination.Content[ row ].AsSpan() );
-
-				for( int i = 0; i < opCount; i++ ) {
-					vdestination[ i ] = vsource[ i ] / amounts;
+		int vectorEnd = Vector.IsHardwareAccelerated && Vector<T>.IsSupported && TOperation.SupportsSimd
+			? columns - columns % Vector<T>.Count
+			: 0;
+		Vector<T> vectorAmount = vectorEnd > 0 ? Vector.Create( amount ) : default;
+		bool inPlace = ReferenceEquals( source, destination );
+		for( int row = 0; row < rows; row++ ) {
+			Span<T> input = source.GetRowSpan( row );
+			Span<T> output = inPlace ? input : destination.GetRowSpan( row );
+			if( vectorEnd > 0 ) {
+				ReadOnlySpan<Vector<T>> values = MemoryMarshal.Cast<T, Vector<T>>( input[..vectorEnd] );
+				Span<Vector<T>> results = MemoryMarshal.Cast<T, Vector<T>>( output[..vectorEnd] );
+				for( int i = 0; i < results.Length; i++ ) {
+					results[i] = TOperation.ApplyVector( values[i], vectorAmount );
 				}
 			}
-		} else {
-			int columns = source.Columns;
-			for( int row = 0; row < rows; row++ ) {
-				Span<T> content = source.GetRowSpan( row );
-				Span<T> target = destination.GetRowSpan( row );
-				for( int col = 0; col < columns; col++ ) {
-					target[ col ] = content[ col ] / amount;
-				}
+			for( int col = vectorEnd; col < columns; col++ ) {
+				output[col] = TOperation.ApplyScalar( input[col], amount );
 			}
 		}
+	}
+
+	private interface IElementwiseOperation<T> where T : struct, INumber<T> {
+		static abstract bool SupportsSimd { get; }
+		static abstract T ApplyScalar( T value, T amount );
+		static abstract Vector<T> ApplyVector( Vector<T> value, Vector<T> amount );
+	}
+
+	private readonly struct Addition<T> : IElementwiseOperation<T> where T : struct, INumber<T> {
+		public static bool SupportsSimd => true;
+		public static T ApplyScalar( T value, T amount ) => value + amount;
+		public static Vector<T> ApplyVector( Vector<T> value, Vector<T> amount ) => value + amount;
+	}
+
+	private readonly struct Subtraction<T> : IElementwiseOperation<T> where T : struct, INumber<T> {
+		public static bool SupportsSimd => true;
+		public static T ApplyScalar( T value, T amount ) => value - amount;
+		public static Vector<T> ApplyVector( Vector<T> value, Vector<T> amount ) => value - amount;
+	}
+
+	private readonly struct Multiplication<T> : IElementwiseOperation<T> where T : struct, INumber<T> {
+		public static bool SupportsSimd => true;
+		public static T ApplyScalar( T value, T amount ) => value * amount;
+		public static Vector<T> ApplyVector( Vector<T> value, Vector<T> amount ) => value * amount;
+	}
+
+	private readonly struct Division<T> : IElementwiseOperation<T> where T : struct, INumber<T> {
+		// Vector<T> emulates integer division rather than using SIMD.
+		public static bool SupportsSimd => typeof( T ) == typeof( float ) || typeof( T ) == typeof( double );
+		public static T ApplyScalar( T value, T amount ) => value / amount;
+		public static Vector<T> ApplyVector( Vector<T> value, Vector<T> amount ) => value / amount;
 	}
 
 	T INumericBufferOperator.Max<T>(

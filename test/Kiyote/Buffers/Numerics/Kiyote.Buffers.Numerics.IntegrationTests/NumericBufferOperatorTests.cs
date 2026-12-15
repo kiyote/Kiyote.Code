@@ -1,3 +1,5 @@
+using System.Numerics;
+
 namespace Kiyote.Buffers.Numerics.IntegrationTests;
 
 public sealed class NumericBufferOperatorTests {
@@ -30,6 +32,41 @@ public sealed class NumericBufferOperatorTests {
 	public void Add_FixedValue_BufferIncremented() {
 		_operators.Add( _buffer!, 1.0f );
 		Assert.That( _buffer![0, 0], Is.EqualTo( 1.0f ) );
+	}
+
+	[Test]
+	public void Arithmetic_DestinationLayouts_ProcessesEveryLogicalCell(
+		[Values] bool raggedSource,
+		[Values] bool raggedDestination,
+		[Values( -1, 0, 1 )] int widthOffset
+	) {
+		int columns = Vector<float>.Count + widthOffset;
+		INumericBuffer<float> source = raggedSource
+			? new RaggedNumericBuffer<float>( columns, 2, 0f )
+			: new FlatNumericBuffer<float>( columns, 2, 0f );
+		INumericBuffer<float> destination = raggedDestination
+			? new RaggedNumericBuffer<float>( columns, 2, -1f )
+			: new FlatNumericBuffer<float>( columns, 2, -1f );
+		for( int row = 0; row < source.Rows; row++ ) {
+			for( int col = 0; col < columns; col++ ) {
+				source[col, row] = ( row * columns ) + col + 1;
+			}
+		}
+
+		_operators.Add( source, destination, 2f );
+		_operators.Multiply( destination, 4f );
+		_operators.Divide( destination, 2f );
+		_operators.Subtract( destination, 1f );
+
+		using( Assert.EnterMultipleScope() ) {
+			for( int row = 0; row < source.Rows; row++ ) {
+				for( int col = 0; col < columns; col++ ) {
+					float original = ( row * columns ) + col + 1;
+					Assert.That( source[col, row], Is.EqualTo( original ), $"Source at ({col}, {row})" );
+					Assert.That( destination[col, row], Is.EqualTo( ( original * 2f ) + 3f ), $"Destination at ({col}, {row})" );
+				}
+			}
+		}
 	}
 
 	[Test]

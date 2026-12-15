@@ -1,5 +1,4 @@
 using System.IO.Abstractions;
-using Kiyote.Buffers;
 using Kiyote.Imaging.Gif;
 using Kiyote.Imaging.Png;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,7 +13,6 @@ public static class ExtensionMethods {
 		ArgumentNullException.ThrowIfNull( services );
 
 		return services
-			.AddRaggedBuffers()
 			.AddSingleton<IFileSystem, FileSystem>()
 			.AddSingleton<IImageWriter, PngWriter>()
 			.AddSingleton<IAnimationWriter, APngWriter>();
@@ -26,7 +24,6 @@ public static class ExtensionMethods {
 		ArgumentNullException.ThrowIfNull( services );
 
 		return services
-			.AddRaggedBuffers()
 			.AddSingleton<IFileSystem, FileSystem>()
 			.AddSingleton<IImageWriter, GifImageWriter>()
 			.AddSingleton<IAnimationWriter, GifAnimationWriter>();
